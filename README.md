@@ -244,3 +244,10 @@ The fixtures are synthetic, so no copyrighted data is included:
 ## License
 
 MIT
+
+## Publishing your own copy
+
+1. Create an **empty** repository on GitHub.
+2. Run `bash scripts/publish_to_github.sh yourname/jd2csv`. It points the badges at your repo and pushes.
+3. If the **Convert JDs** Action fails at its push step, go to **Settings → Actions → General → Workflow
+   permissions** and choose **Read and write permissions**.
