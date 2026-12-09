@@ -1,8 +1,8 @@
 # jd2csv
 
-[![CI](https://github.com/OWNER/REPO/actions/workflows/ci.yml/badge.svg)](https://github.com/OWNER/REPO/actions/workflows/ci.yml)
-[![Convert JDs](https://github.com/OWNER/REPO/actions/workflows/convert.yml/badge.svg)](https://github.com/OWNER/REPO/actions/workflows/convert.yml)
-[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/OWNER/REPO)
+[![CI](https://github.com/urvadm282082/jd_model/actions/workflows/ci.yml/badge.svg)](https://github.com/urvadm282082/jd_model/actions/workflows/ci.yml)
+[![Convert JDs](https://github.com/urvadm282082/jd_model/actions/workflows/convert.yml/badge.svg)](https://github.com/urvadm282082/jd_model/actions/workflows/convert.yml)
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/urvadm282082/jd_model)
 
 Convert job descriptions in **PDF, DOCX, TXT/Markdown, pasted text or images (scans)** into **flat,
 well-structured CSV**. It **learns from every JD it reads**.
@@ -47,7 +47,7 @@ If the preview tab doesn't open, run `streamlit run app/streamlit_app.py` and op
 # system dependency for scanned PDFs / images
 sudo apt-get install tesseract-ocr        # macOS: brew install tesseract   Windows: UB-Mannheim installer
 
-git clone https://github.com/OWNER/REPO && cd REPO
+git clone https://github.com/urvadm282082/jd_model && cd jd_model
 pip install -e ".[app]"
 python -m spacy download en_core_web_sm
 
