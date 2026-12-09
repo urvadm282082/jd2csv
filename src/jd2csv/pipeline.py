@@ -53,7 +53,8 @@ def convert_text(text: str, name: str = "pasted_text", learn: bool = True) -> tu
 def iter_inputs(path: str | Path) -> list[Path]:
     p = Path(path)
     if p.is_dir():
-        return sorted(f for f in p.rglob("*") if f.is_file() and f.suffix.lower() in ingest.SUPPORTED_EXTS)
+        return sorted(f for f in p.rglob("*") if f.is_file() and f.suffix.lower() in ingest.SUPPORTED_EXTS
+                      and not f.name.upper().startswith("README") and not f.name.startswith("."))
     return [p]
 
 

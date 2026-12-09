@@ -20,7 +20,7 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y tesseract-ocr fonts-dejavu-core
       - name: Install package
         run: |
-          pip install -e ".[dev]"
+          pip install -e ".[dev,app]"
           python -m spacy download en_core_web_sm
       - name: Lint
         run: ruff check src tests scripts

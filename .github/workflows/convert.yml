@@ -1,0 +1,61 @@
+name: Convert JDs
+
+# Runs whenever JDs are added to jds/ (upload them on github.com), or by hand from the Actions tab.
+on:
+  push:
+    paths: ["jds/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: convert-jds
+  cancel-in-progress: false
+
+jobs:
+  convert:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install Tesseract OCR
+        run: sudo apt-get update && sudo apt-get install -y tesseract-ocr
+      - name: Install jd2csv
+        run: |
+          pip install -e .
+          python -m spacy download en_core_web_sm
+      - name: Convert every JD in jds/ (the model learns from new ones)
+        run: jd2csv convert jds -o output/jobs.csv --model-dir model
+      - name: Summary
+        run: |
+          python - >> "$GITHUB_STEP_SUMMARY" <<'PY'
+          import csv
+          rows = list(csv.DictReader(open("output/jobs.csv", encoding="utf-8-sig")))
+          cols = ["source_file", "job_title", "company_name", "location", "employment_type",
+                  "exp_min_years", "salary_min", "salary_max", "salary_currency", "extraction_confidence"]
+          print(f"## Converted {len(rows)} JD(s)\n")
+          print("| " + " | ".join(cols) + " |")
+          print("|" + "---|" * len(cols))
+          for r in rows:
+              print("| " + " | ".join(r[c].replace("|", "/") for c in cols) + " |")
+          print("\nDownload the full CSVs from **output/** in the repo or from the artifact below.")
+          PY
+          echo '### Model' >> "$GITHUB_STEP_SUMMARY"
+          echo '```json' >> "$GITHUB_STEP_SUMMARY"
+          jd2csv model-info --model-dir model >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+      - name: Commit CSVs and the updated model
+        run: |
+          git config user.name "jd2csv-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add output model
+          git diff --cached --quiet || git commit -m "Convert JDs and update model [skip ci]"
+          git push
+      - uses: actions/upload-artifact@v4
+        with:
+          name: jd2csv-output
+          path: output/*.csv

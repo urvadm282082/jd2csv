@@ -27,6 +27,7 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest>=8", "reportlab>=4", "ruff>=0.5"]
+app = ["streamlit>=1.35", "pandas>=2"]
 
 [project.scripts]
 jd2csv = "jd2csv.cli:app"

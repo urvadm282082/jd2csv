@@ -1,5 +1,9 @@
 # jd2csv
 
+[![CI](https://github.com/OWNER/REPO/actions/workflows/ci.yml/badge.svg)](https://github.com/OWNER/REPO/actions/workflows/ci.yml)
+[![Convert JDs](https://github.com/OWNER/REPO/actions/workflows/convert.yml/badge.svg)](https://github.com/OWNER/REPO/actions/workflows/convert.yml)
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/OWNER/REPO)
+
 Convert job descriptions in **PDF, DOCX, TXT/Markdown, pasted text or images (scans)** into **flat,
 well-structured CSV**. It **learns from every JD it reads**.
 
@@ -18,22 +22,65 @@ jd2csv convert my_jds/ -o jobs.csv
 * **Continual learning.** Lines are sorted into sections by a model that keeps training. New skills,
   section headings and field labels are learned automatically, and your corrections always win.
 
-## Install
+## Quick start: three ways to run it
 
+### 1. On GitHub, with nothing to install
+1. Open the **`jds/`** folder in this repo, then click **Add file → Upload files** and drop in your JDs.
+2. Commit. The **Convert JDs** Action starts automatically (see the **Actions** tab, about 2 minutes).
+3. Open the run to see a summary table. The full CSVs are committed to **`output/`** and attached to the
+   run as an artifact. The model in **`model/`** is updated and committed too, so every run builds on the
+   last one.
+
+You can also re-run it any time from **Actions → Convert JDs → Run workflow**.
+
+### 2. In your browser, with the web app (GitHub Codespaces)
+Click **Code → Codespaces → Create codespace on main**, or use the badge above. The first build takes
+3–4 minutes. The **jd2csv app** then opens in a preview tab, where you can:
+* upload JDs or paste text, check the extracted fields and download `jobs.csv` / `jobs_items.csv`;
+* see what the model has learned (sidebar);
+* upload corrected CSVs or teach single facts in **Correct & teach**.
+
+If the preview tab doesn't open, run `streamlit run app/streamlit_app.py` and open port 8501.
+
+### 3. On your own computer
 ```bash
 # system dependency for scanned PDFs / images
 sudo apt-get install tesseract-ocr        # macOS: brew install tesseract   Windows: UB-Mannheim installer
 
-git clone https://github.com/<you>/jd2csv && cd jd2csv
-pip install -e ".[dev]"
+git clone https://github.com/OWNER/REPO && cd REPO
+pip install -e ".[app]"
 python -m spacy download en_core_web_sm
+
+jd2csv convert jds -o jobs.csv            # command line
+streamlit run app/streamlit_app.py        # web app at http://localhost:8501
 ```
 
 Or use Docker:
 
 ```bash
 docker build -t jd2csv .
-docker run --rm -v "$PWD:/data" -v jd2csv-model:/model jd2csv convert /data/my_jds -o /data/jobs.csv
+docker run --rm -v "$PWD:/data" -v jd2csv-model:/model jd2csv convert /data/jds -o /data/jobs.csv
+docker run --rm -p 8501:8501 -v jd2csv-model:/model --entrypoint streamlit jd2csv \
+    run app/streamlit_app.py --server.address 0.0.0.0
+```
+
+The repo also has `requirements.txt` and `packages.txt`, so it can be deployed as is on
+[Streamlit Community Cloud](https://share.streamlit.io). Set the main file to `app/streamlit_app.py`.
+There, the learned model resets whenever the app restarts.
+
+## Repository layout
+
+```
+src/jd2csv/          the package: ingest → ocr → layout → sections → extract → writer, plus learning.py
+src/jd2csv/data/     skills dictionary, cities, seed training lines
+app/                 Streamlit web app
+jds/                 drop JDs here (the Convert JDs Action runs on them)
+output/              CSVs written by the Action
+model/               the learned model (memory.json + section_clf.joblib), committed by the Action
+tests/               22 tests + 9 synthetic fixture JDs
+scripts/             make_fixtures.py, evaluate.py
+.github/workflows/   ci.yml (lint + tests), convert.yml (converts jds/)
+.devcontainer/       Codespaces setup (Tesseract, spaCy, the app on port 8501)
 ```
 
 ## Usage
@@ -137,7 +184,8 @@ hashed, and an SGD logistic-regression model is trained with `partial_fit`.
 * **Safety rules:** an automatic sighting must recur in 2 different JDs before it is trusted, and the
   same JD is never learned from twice. Corrections are trained with 4× weight.
 
-The model is stored in `~/.jd2csv/`. You can change this with `--model-dir` or `JD2CSV_MODEL_DIR`.
+The CLI stores the model in `~/.jd2csv/`, and the web app and the Action use `model/` in the repo. You can
+change this with `--model-dir` or `JD2CSV_MODEL_DIR`.
 
 ```bash
 jd2csv model-info        # what it has learned so far
@@ -169,7 +217,7 @@ python scripts/evaluate.py predicted.csv truth.csv
 
 ```bash
 python scripts/make_fixtures.py   # regenerate the 9 synthetic test JDs
-pytest -q                         # 21 tests: fixtures end to end, units, learning
+pytest -q                         # 22 tests: fixtures end to end, units, learning, web app
 ruff check src tests scripts
 ```
 
