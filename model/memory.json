@@ -1,0 +1,19 @@
+{
+  "skills": [],
+  "skill_candidates": {},
+  "headings": {},
+  "heading_candidates": {},
+  "labels": {},
+  "label_candidates": {},
+  "companies": [],
+  "locations": [],
+  "trained_docs": [
+    "f47b58ad902cf9ea",
+    "0bdbbd77ab3dabfe"
+  ],
+  "stats": {
+    "auto_docs": 2,
+    "auto_samples": 15,
+    "correction_samples": 0
+  }
+}

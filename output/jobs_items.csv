@@ -1,0 +1,37 @@
+﻿source_file,item_no,page,section,heading,item_type,source,text
+sample_backend_engineer.pdf,1,1,header,,paragraph,native,Senior Backend Engineer
+sample_backend_engineer.pdf,2,1,header,,paragraph,native,Acme Technologies Pvt. Ltd.
+sample_backend_engineer.pdf,3,1,header,,paragraph,native,"Location: Pune, Maharashtra (Hybrid)"
+sample_backend_engineer.pdf,4,1,header,,paragraph,native,Employment Type: Full-time
+sample_backend_engineer.pdf,5,1,header,,paragraph,native,Experience: 5-8 years
+sample_backend_engineer.pdf,6,1,header,,paragraph,native,Salary: ₹18 - 25 LPA
+sample_backend_engineer.pdf,7,1,about_company,About Acme Technologies,heading,native,About Acme Technologies
+sample_backend_engineer.pdf,8,1,about_company,About Acme Technologies,paragraph,native,"Acme Technologies builds payment infrastructure used by over 2,000 merchants across India. Our engineering team of 80 people ships to production many times a day."
+sample_backend_engineer.pdf,9,1,responsibilities,Key Responsibilities,heading,native,Key Responsibilities
+sample_backend_engineer.pdf,10,1,responsibilities,Key Responsibilities,list_item,native,"Design, build and maintain high-throughput REST APIs and event-driven microservices that process millions of payment events every day."
+sample_backend_engineer.pdf,11,1,responsibilities,Key Responsibilities,list_item,native,"Own services end to end, from design documents to deployment and on-call support."
+sample_backend_engineer.pdf,12,1,responsibilities,Key Responsibilities,list_item,native,"Mentor junior engineers and review code for quality, security and performance."
+sample_backend_engineer.pdf,13,1,responsibilities,Key Responsibilities,list_item,native,Collaborate with product managers and data engineers to define technical roadmaps.
+sample_backend_engineer.pdf,14,1,requirements,Requirements,heading,native,Requirements
+sample_backend_engineer.pdf,15,1,requirements,Requirements,list_item,native,5+ years of experience building backend services in Python or Go.
+sample_backend_engineer.pdf,16,1,requirements,Requirements,list_item,native,"Strong knowledge of PostgreSQL, Redis and Kafka."
+sample_backend_engineer.pdf,17,1,requirements,Requirements,list_item,native,"Hands-on experience with Docker, Kubernetes and AWS."
+sample_backend_engineer.pdf,18,1,requirements,Requirements,list_item,native,Bachelor's degree in Computer Science or a related field.
+sample_backend_engineer.pdf,19,1,preferred,Nice to Have,heading,native,Nice to Have
+sample_backend_engineer.pdf,20,1,preferred,Nice to Have,list_item,native,Experience with Terraform and GitHub Actions.
+sample_backend_engineer.pdf,21,1,preferred,Nice to Have,list_item,native,Exposure to machine learning pipelines.
+sample_backend_engineer.pdf,22,1,benefits,Benefits,heading,native,Benefits
+sample_backend_engineer.pdf,23,1,benefits,Benefits,list_item,native,Health insurance for you and your family.
+sample_backend_engineer.pdf,24,1,benefits,Benefits,list_item,native,24 days of paid leave per year.
+sample_backend_engineer.pdf,25,1,benefits,Benefits,list_item,native,"Annual learning budget of ₹50,000."
+sample_backend_engineer.pdf,26,1,application,How to Apply,heading,native,How to Apply
+sample_backend_engineer.pdf,27,1,application,How to Apply,paragraph,native,Send your CV to careers@acmetech.example.com or apply at https://acmetech.example.com/careers/123. Apply by 31 January 2027.
+sample_python_developer.txt,1,1,header,,paragraph,text,Junior Python Developer
+sample_python_developer.txt,2,1,responsibilities,,paragraph,text,"Wayne Enterprises is hiring a Junior Python Developer for our Austin, TX office."
+sample_python_developer.txt,3,1,header,,paragraph,text,"This is a full-time, on-site role. Pay: $35 - $45 per hour."
+sample_python_developer.txt,4,1,responsibilities,,paragraph,text,"You will write clean, tested Python code for internal tools."
+sample_python_developer.txt,5,1,responsibilities,,paragraph,text,You will collaborate with senior engineers on code reviews and design discussions.
+sample_python_developer.txt,6,1,requirements,,paragraph,text,1-2 years of experience with Python and SQL is required.
+sample_python_developer.txt,7,1,preferred,,paragraph,text,Familiarity with Django or Flask is a plus.
+sample_python_developer.txt,8,1,benefits,,paragraph,text,"We offer health insurance, a 401(k) match and 20 days of paid time off."
+sample_python_developer.txt,9,1,application,,paragraph,text,Email jobs@wayne.example.com to apply.
