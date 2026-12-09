@@ -1,0 +1,10 @@
+Junior Python Developer
+Wayne Enterprises is hiring a Junior Python Developer for our Austin, TX office.
+This is a full-time, on-site role. Pay: $35 - $45 per hour.
+
+You will write clean, tested Python code for internal tools.
+You will collaborate with senior engineers on code reviews and design discussions.
+1-2 years of experience with Python and SQL is required.
+Familiarity with Django or Flask is a plus.
+We offer health insurance, a 401(k) match and 20 days of paid time off.
+Email jobs@wayne.example.com to apply.

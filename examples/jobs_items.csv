@@ -1,0 +1,203 @@
+﻿source_file,item_no,page,section,heading,item_type,source,text
+01_single_column.pdf,1,1,header,,paragraph,native,Senior Backend Engineer
+01_single_column.pdf,2,1,header,,paragraph,native,Acme Technologies Pvt. Ltd.
+01_single_column.pdf,3,1,header,,paragraph,native,"Location: Pune, Maharashtra (Hybrid)"
+01_single_column.pdf,4,1,header,,paragraph,native,Employment Type: Full-time
+01_single_column.pdf,5,1,header,,paragraph,native,Experience: 5-8 years
+01_single_column.pdf,6,1,header,,paragraph,native,Salary: ₹18 - 25 LPA
+01_single_column.pdf,7,1,about_company,About Acme Technologies,heading,native,About Acme Technologies
+01_single_column.pdf,8,1,about_company,About Acme Technologies,paragraph,native,"Acme Technologies builds payment infrastructure used by over 2,000 merchants across India. Our engineering team of 80 people ships to production many times a day."
+01_single_column.pdf,9,1,responsibilities,Key Responsibilities,heading,native,Key Responsibilities
+01_single_column.pdf,10,1,responsibilities,Key Responsibilities,list_item,native,"Design, build and maintain high-throughput REST APIs and event-driven microservices that process millions of payment events every day."
+01_single_column.pdf,11,1,responsibilities,Key Responsibilities,list_item,native,"Own services end to end, from design documents to deployment and on-call support."
+01_single_column.pdf,12,1,responsibilities,Key Responsibilities,list_item,native,"Mentor junior engineers and review code for quality, security and performance."
+01_single_column.pdf,13,1,responsibilities,Key Responsibilities,list_item,native,Collaborate with product managers and data engineers to define technical roadmaps.
+01_single_column.pdf,14,1,requirements,Requirements,heading,native,Requirements
+01_single_column.pdf,15,1,requirements,Requirements,list_item,native,5+ years of experience building backend services in Python or Go.
+01_single_column.pdf,16,1,requirements,Requirements,list_item,native,"Strong knowledge of PostgreSQL, Redis and Kafka."
+01_single_column.pdf,17,1,requirements,Requirements,list_item,native,"Hands-on experience with Docker, Kubernetes and AWS."
+01_single_column.pdf,18,1,requirements,Requirements,list_item,native,Bachelor's degree in Computer Science or a related field.
+01_single_column.pdf,19,1,preferred,Nice to Have,heading,native,Nice to Have
+01_single_column.pdf,20,1,preferred,Nice to Have,list_item,native,Experience with Terraform and GitHub Actions.
+01_single_column.pdf,21,1,preferred,Nice to Have,list_item,native,Exposure to machine learning pipelines.
+01_single_column.pdf,22,1,benefits,Benefits,heading,native,Benefits
+01_single_column.pdf,23,1,benefits,Benefits,list_item,native,Health insurance for you and your family.
+01_single_column.pdf,24,1,benefits,Benefits,list_item,native,24 days of paid leave per year.
+01_single_column.pdf,25,1,benefits,Benefits,list_item,native,"Annual learning budget of ₹50,000."
+01_single_column.pdf,26,1,application,How to Apply,heading,native,How to Apply
+01_single_column.pdf,27,1,application,How to Apply,paragraph,native,Send your CV to careers@acmetech.example.com or apply at https://acmetech.example.com/careers/123. Apply by 31 January 2027.
+02_two_column.pdf,1,1,header,,heading,native,JOB DETAILS
+02_two_column.pdf,2,1,header,,paragraph,native,"Location: London, UK"
+02_two_column.pdf,3,1,header,,paragraph,native,Work Mode: Remote
+02_two_column.pdf,4,1,header,,paragraph,native,Type: Contract
+02_two_column.pdf,5,1,header,,paragraph,native,Salary: £450 - £550 per day
+02_two_column.pdf,6,1,header,,paragraph,native,Department: Data Platform
+02_two_column.pdf,7,1,header,,paragraph,native,Posted: 2 December 2026
+02_two_column.pdf,8,1,skills,SKILLS,heading,native,SKILLS
+02_two_column.pdf,9,1,skills,SKILLS,list_item,native,Python
+02_two_column.pdf,10,1,skills,SKILLS,list_item,native,Apache Spark
+02_two_column.pdf,11,1,skills,SKILLS,list_item,native,Airflow
+02_two_column.pdf,12,1,skills,SKILLS,list_item,native,Snowflake
+02_two_column.pdf,13,1,skills,SKILLS,list_item,native,dbt
+02_two_column.pdf,14,1,header,,paragraph,native,Data Engineer
+02_two_column.pdf,15,1,header,,paragraph,native,Globex Corporation
+02_two_column.pdf,16,1,summary,The Role,heading,native,The Role
+02_two_column.pdf,17,1,summary,The Role,paragraph,native,"We are looking for a contract Data Engineer to help us rebuild our analytics platform. You will join a small team that owns the pipelines feeding every dashboard at Globex, and you will have a big say in how the new platform is designed and run."
+02_two_column.pdf,18,1,responsibilities,What You'll Do,heading,native,What You'll Do
+02_two_column.pdf,19,1,responsibilities,What You'll Do,list_item,native,Build and operate batch and streaming pipelines on Apache Spark and Airflow.
+02_two_column.pdf,20,1,responsibilities,What You'll Do,list_item,native,Model data in Snowflake for analytics and machine learning use cases.
+02_two_column.pdf,21,1,responsibilities,What You'll Do,list_item,native,"Improve data quality with automated tests, monitoring and clear ownership."
+02_two_column.pdf,22,1,responsibilities,What You'll Do,list_item,native,"Work with analysts to turn business questions into reliable, well documented datasets."
+02_two_column.pdf,23,1,responsibilities,What You'll Do,list_item,native,Document pipelines and share knowledge with the wider team.
+02_two_column.pdf,24,1,requirements,What We're Looking For,heading,native,What We're Looking For
+02_two_column.pdf,25,1,requirements,What We're Looking For,list_item,native,3+ years of experience as a data engineer.
+02_two_column.pdf,26,1,requirements,What We're Looking For,list_item,native,Strong SQL and Python skills.
+02_two_column.pdf,27,1,requirements,What We're Looking For,list_item,native,Experience with dbt and a cloud data warehouse.
+02_two_column.pdf,28,1,requirements,What We're Looking For,list_item,native,Clear written communication.
+02_two_column.pdf,29,1,requirements,What We're Looking For,list_item,native,Experience running production pipelines with on-call responsibilities.
+02_two_column.pdf,30,1,requirements,What We're Looking For,list_item,native,Comfortable working with stakeholders across several time zones.
+02_two_column.pdf,31,1,requirements,What We're Looking For,list_item,native,Familiarity with data governance and access control.
+02_two_column.pdf,32,2,application,CONTACT,heading,native,CONTACT
+02_two_column.pdf,33,2,application,CONTACT,paragraph,native,talent@globex.example.com
+02_two_column.pdf,34,2,application,CONTACT,paragraph,native,Apply by: 15/01/2027
+02_two_column.pdf,35,2,application,CONTACT,paragraph,native,Reference: GLX-DE-2291
+02_two_column.pdf,36,2,benefits,Perks,heading,native,Perks
+02_two_column.pdf,37,2,benefits,Perks,list_item,native,Fully remote within the UK.
+02_two_column.pdf,38,2,benefits,Perks,list_item,native,Flexible hours.
+02_two_column.pdf,39,2,benefits,Perks,list_item,native,Laptop and home office budget.
+03_scanned.pdf,1,1,header,,paragraph,ocr,Senior Backend Engineer
+03_scanned.pdf,2,1,header,,paragraph,ocr,Acme Technologies Pvt. Ltd.
+03_scanned.pdf,3,1,header,,paragraph,ocr,"Location: Pune, Maharashtra (Hybrid)"
+03_scanned.pdf,4,1,header,,paragraph,ocr,Employment Type: Full-time
+03_scanned.pdf,5,1,header,,paragraph,ocr,Experience: 5-8 years
+03_scanned.pdf,6,1,header,,paragraph,ocr,Salary: 718 - 25 LPA
+03_scanned.pdf,7,1,about_company,About Acme Technologies,heading,ocr,About Acme Technologies
+03_scanned.pdf,8,1,about_company,About Acme Technologies,paragraph,ocr,"Acme Technologies builds payment infrastructure used by over 2,000 merchants across India. Our engineering team of 80 people ships to production many times a day."
+03_scanned.pdf,9,1,responsibilities,Key Responsibilities,heading,ocr,Key Responsibilities
+03_scanned.pdf,10,1,responsibilities,Key Responsibilities,paragraph,ocr,"Design, build and maintain high-throughput REST APIs and event-driven microservices that process millions of payment events every day."
+03_scanned.pdf,11,1,responsibilities,Key Responsibilities,list_item,ocr,"Own services end to end, from design documents to deployment and on-call support."
+03_scanned.pdf,12,1,responsibilities,Key Responsibilities,paragraph,ocr,"Mentor junior engineers and review code for quality, security and performance."
+03_scanned.pdf,13,1,responsibilities,Key Responsibilities,list_item,ocr,Collaborate with product managers and data engineers to define technical roadmaps.
+03_scanned.pdf,14,1,requirements,Requirements,heading,ocr,Requirements
+03_scanned.pdf,15,1,requirements,Requirements,paragraph,ocr,5+ years of experience building backend services in Python or Go.
+03_scanned.pdf,16,1,requirements,Requirements,paragraph,ocr,"Strong knowledge of PostgreSQL, Redis and Kafka."
+03_scanned.pdf,17,1,requirements,Requirements,list_item,ocr,"Hands-on experience with Docker, Kubernetes and AWS."
+03_scanned.pdf,18,1,requirements,Requirements,list_item,ocr,Bachelor's degree in Computer Science or a related field.
+03_scanned.pdf,19,1,preferred,Nice to Have,heading,ocr,Nice to Have
+03_scanned.pdf,20,1,preferred,Nice to Have,list_item,ocr,Experience with Terraform and GitHub Actions.
+03_scanned.pdf,21,1,preferred,Nice to Have,list_item,ocr,Exposure to machine learning pipelines.
+03_scanned.pdf,22,1,benefits,Benefits,heading,ocr,Benefits
+03_scanned.pdf,23,1,benefits,Benefits,list_item,ocr,Health insurance for you and your family.
+03_scanned.pdf,24,1,benefits,Benefits,paragraph,ocr,24 days of paid leave per year.
+03_scanned.pdf,25,1,benefits,Benefits,paragraph,ocr,"Annual learning budget of %50,000."
+03_scanned.pdf,26,1,application,How to Apply,heading,ocr,How to Apply
+03_scanned.pdf,27,1,application,How to Apply,paragraph,ocr,Send your CV to careers@acmetech.example.com or apply at
+03_scanned.pdf,28,1,application,How to Apply,paragraph,ocr,https://acmetech.example.com/careers/123. Apply by 31 January 2027.
+04_layered.pdf,1,1,header,,paragraph,native,Product Manager
+04_layered.pdf,2,1,header,,paragraph,native,Umbrella Health
+04_layered.pdf,3,1,header,,paragraph,native,"Location: Hyderabad, India"
+04_layered.pdf,4,1,header,,paragraph,native,Employment Type: Full-time
+04_layered.pdf,5,1,header,,paragraph,native,Experience: 4 to 7 years
+04_layered.pdf,6,1,responsibilities,Responsibilities,heading,native,Responsibilities
+04_layered.pdf,7,1,responsibilities,Responsibilities,list_item,native,Own the roadmap for our patient scheduling product.
+04_layered.pdf,8,1,responsibilities,Responsibilities,list_item,native,Run discovery interviews with clinics and translate insights into requirements.
+04_layered.pdf,9,1,responsibilities,Responsibilities,list_item,native,Work with design and engineering to ship features every sprint.
+04_layered.pdf,10,1,responsibilities,Responsibilities,list_item,native,Define success metrics and track them in Mixpanel and Looker.
+04_layered.pdf,11,1,requirements,Qualifications,heading,native,Qualifications
+04_layered.pdf,12,1,requirements,Qualifications,list_item,native,4+ years of product management experience in B2B SaaS.
+04_layered.pdf,13,1,requirements,Qualifications,list_item,native,Strong stakeholder management and communication skills.
+04_layered.pdf,14,1,requirements,Qualifications,list_item,native,Comfortable with SQL and A/B testing.
+04_layered.pdf,15,1,requirements,Qualifications,list_item,native,MBA or Bachelor's degree in Engineering preferred.
+04_layered.pdf,16,1,benefits,Benefits,heading,native,Benefits
+04_layered.pdf,17,1,benefits,Benefits,list_item,native,Comprehensive health insurance.
+04_layered.pdf,18,1,benefits,Benefits,list_item,native,Hybrid work with 2 office days a week.
+05_table.pdf,1,1,header,,paragraph,native,Customer Support Executive
+05_table.pdf,2,1,header,,table_row,native,Company: Stark Retail Solutions
+05_table.pdf,3,1,header,,table_row,native,"Location: Chennai, Tamil Nadu"
+05_table.pdf,4,1,header,,table_row,native,Job Type: Full-time
+05_table.pdf,5,1,header,,table_row,native,Shift: Rotational (24x7)
+05_table.pdf,6,1,header,,table_row,native,Experience: 0-2 years (freshers welcome)
+05_table.pdf,7,1,header,,table_row,native,"Salary: INR 3,00,000 - 4,20,000 per annum"
+05_table.pdf,8,1,header,,table_row,native,Openings: 12
+05_table.pdf,9,1,summary,Job Description,heading,native,Job Description
+05_table.pdf,10,1,summary,Job Description,paragraph,native,"Stark Retail Solutions is hiring customer support executives for its Chennai contact centre. You will help online shoppers with orders, returns and payments over chat, email and phone."
+05_table.pdf,11,1,responsibilities,Roles and Responsibilities,heading,native,Roles and Responsibilities
+05_table.pdf,12,1,responsibilities,Roles and Responsibilities,list_item,native,"Resolve customer queries over chat, email and phone within agreed SLAs."
+05_table.pdf,13,1,responsibilities,Roles and Responsibilities,list_item,native,Log every interaction accurately in Salesforce.
+05_table.pdf,14,1,responsibilities,Roles and Responsibilities,list_item,native,Escalate complex issues to the right team and follow up until closed.
+05_table.pdf,15,1,requirements,Desired Candidate Profile,heading,native,Desired Candidate Profile
+05_table.pdf,16,1,requirements,Desired Candidate Profile,list_item,native,Excellent spoken and written English; Tamil or Hindi is an advantage.
+05_table.pdf,17,1,requirements,Desired Candidate Profile,list_item,native,"Any graduate (B.Com, BBA, BA, B.Sc) can apply."
+05_table.pdf,18,1,requirements,Desired Candidate Profile,list_item,native,Basic knowledge of MS Excel.
+05_table.pdf,19,1,requirements,Desired Candidate Profile,list_item,native,Willing to work in rotational shifts.
+05_table.pdf,20,1,benefits,Perks and Benefits,heading,native,Perks and Benefits
+05_table.pdf,21,1,benefits,Perks and Benefits,list_item,native,Night shift allowance.
+05_table.pdf,22,1,benefits,Perks and Benefits,list_item,native,Free cab pick-up and drop.
+05_table.pdf,23,1,benefits,Perks and Benefits,list_item,native,Health insurance.
+06_image_text.pdf,1,1,header,,paragraph,native,UX Designer
+06_image_text.pdf,2,1,header,,paragraph,native,Hooli Labs
+06_image_text.pdf,3,1,header,,paragraph,native,"Location: Austin, TX, United States"
+06_image_text.pdf,4,1,header,,paragraph,native,Work Mode: Remote
+06_image_text.pdf,5,1,header,,paragraph,native,"Salary: $95,000 - $120,000 per year"
+06_image_text.pdf,6,1,responsibilities,What You'll Do,heading,native,What You'll Do
+06_image_text.pdf,7,1,responsibilities,What You'll Do,list_item,native,"Design end-to-end flows for our scheduling app, from research to high-fidelity prototypes in Figma."
+06_image_text.pdf,8,1,responsibilities,What You'll Do,list_item,native,Run usability tests and turn findings into clear design changes.
+06_image_text.pdf,9,1,responsibilities,What You'll Do,list_item,native,Maintain and extend our design system with engineering.
+06_image_text.pdf,10,1,requirements,What You Bring,heading,native,What You Bring
+06_image_text.pdf,11,1,requirements,What You Bring,list_item,native,3+ years of product design experience.
+06_image_text.pdf,12,1,requirements,What You Bring,list_item,native,A portfolio that shows strong UI/UX craft.
+06_image_text.pdf,13,1,requirements,What You Bring,list_item,native,Experience working closely with engineers in an Agile team.
+06_image_text.pdf,14,1,benefits,Benefits,heading,ocr,Benefits
+06_image_text.pdf,15,1,benefits,Benefits,paragraph,ocr,Remote-first with a yearly team offsite
+06_image_text.pdf,16,1,benefits,Benefits,paragraph,ocr,"Home office stipend of $1,000"
+06_image_text.pdf,17,1,benefits,Benefits,list_item,ocr,401(k) with 4% company match
+06_image_text.pdf,18,1,benefits,Benefits,list_item,ocr,Unlimited paid time off
+07_word.docx,1,1,header,,heading,docx,Marketing Manager
+07_word.docx,2,1,header,,paragraph,docx,Initech Software India
+07_word.docx,3,1,header,,table_row,docx,"Location: Bengaluru, India"
+07_word.docx,4,1,header,,table_row,docx,Employment Type: Full-time
+07_word.docx,5,1,header,,table_row,docx,Experience: 6+ years
+07_word.docx,6,1,header,,table_row,docx,"Salary: Rs. 15,00,000 - 20,00,000 per annum"
+07_word.docx,7,1,summary,About the Role,heading,docx,About the Role
+07_word.docx,8,1,summary,About the Role,paragraph,docx,We are looking for a Marketing Manager to lead demand generation for our B2B products in India and South-East Asia.
+07_word.docx,9,1,responsibilities,Key Responsibilities,heading,docx,Key Responsibilities
+07_word.docx,10,1,responsibilities,Key Responsibilities,list_item,docx,"Plan and run multi-channel campaigns across SEO, SEM and social media."
+07_word.docx,11,1,responsibilities,Key Responsibilities,list_item,docx,Own the marketing budget and report on pipeline and ROI every month.
+07_word.docx,12,1,responsibilities,Key Responsibilities,list_item,docx,Manage a team of four marketers and two agencies.
+07_word.docx,13,1,requirements,Requirements,heading,docx,Requirements
+07_word.docx,14,1,requirements,Requirements,list_item,docx,"6+ years of B2B marketing experience, including 2 years managing people."
+07_word.docx,15,1,requirements,Requirements,list_item,docx,"Hands-on with HubSpot, Google Analytics and Google Ads."
+07_word.docx,16,1,requirements,Requirements,list_item,docx,MBA in Marketing preferred.
+07_word.docx,17,1,benefits,What We Offer,heading,docx,What We Offer
+07_word.docx,18,1,benefits,What We Offer,list_item,docx,Performance bonus up to 15% of salary.
+07_word.docx,19,1,benefits,What We Offer,list_item,docx,Health insurance for family.
+07_word.docx,20,1,benefits,What We Offer,list_item,docx,Hybrid working.
+07_word.docx,21,1,application,What We Offer,paragraph,docx,Apply at https://initech.example.com/jobs/mm-blr before 20 Feb 2027.
+08_plain.txt,1,1,header,,paragraph,text,Junior Python Developer
+08_plain.txt,2,1,summary,,paragraph,text,"Wayne Enterprises is hiring a Junior Python Developer for our Austin, TX office."
+08_plain.txt,3,1,header,,paragraph,text,"This is a full-time, on-site role. Pay: $35 - $45 per hour."
+08_plain.txt,4,1,summary,,paragraph,text,"You will write clean, tested Python code for internal tools."
+08_plain.txt,5,1,responsibilities,,paragraph,text,You will collaborate with senior engineers on code reviews and design discussions.
+08_plain.txt,6,1,requirements,,paragraph,text,1-2 years of experience with Python and SQL is required.
+08_plain.txt,7,1,requirements,,paragraph,text,Familiarity with Django or Flask is a plus.
+08_plain.txt,8,1,benefits,,paragraph,text,"We offer health insurance, a 401(k) match and 20 days of paid time off."
+08_plain.txt,9,1,application,,paragraph,text,Email jobs@wayne.example.com to apply.
+09_markdown.md,1,1,header,,heading,text,Data Analyst Intern
+09_markdown.md,2,1,header,,paragraph,text,Stark Labs · Location: Remote (India) · Duration: 6 months
+09_markdown.md,3,1,summary,About the Role,heading,text,About the Role
+09_markdown.md,4,1,summary,About the Role,paragraph,text,Join our analytics team for a six month internship and help product teams make better decisions with data.
+09_markdown.md,5,1,responsibilities,Responsibilities,heading,text,Responsibilities:
+09_markdown.md,6,1,responsibilities,Responsibilities,list_item,text,Build weekly dashboards in Power BI for the growth team
+09_markdown.md,7,1,responsibilities,Responsibilities,list_item,text,Clean and analyse product usage data with SQL and Python (Pandas)
+09_markdown.md,8,1,responsibilities,Responsibilities,list_item,text,Present findings to stakeholders every fortnight
+09_markdown.md,9,1,requirements,Requirements,heading,text,Requirements:
+09_markdown.md,10,1,requirements,Requirements,list_item,text,"Final-year student or fresher with a B.Tech or B.Sc in Statistics, Mathematics or Computer Science"
+09_markdown.md,11,1,requirements,Requirements,list_item,text,Good knowledge of Excel and SQL
+09_markdown.md,12,1,requirements,Requirements,list_item,text,Curiosity and clear communication
+09_markdown.md,13,1,preferred,Good to Have,heading,text,Good to Have:
+09_markdown.md,14,1,preferred,Good to Have,list_item,text,Exposure to Tableau or Looker
+09_markdown.md,15,1,preferred,Good to Have,list_item,text,Basic statistics and A/B testing
+09_markdown.md,16,1,benefits,Stipend & Perks,heading,text,Stipend & Perks
+09_markdown.md,17,1,benefits,Stipend & Perks,list_item,text,"Stipend: ₹25,000 per month"
+09_markdown.md,18,1,benefits,Stipend & Perks,list_item,text,Certificate and pre-placement offer for top performers
+09_markdown.md,19,1,application,Stipend & Perks,paragraph,text,Last date to apply: 05-01-2027 · Contact: +91 98765 43210

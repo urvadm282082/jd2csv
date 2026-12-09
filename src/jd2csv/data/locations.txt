@@ -1,0 +1,123 @@
+# Cities and countries used to confirm or find a job location. Add your own, one per line.
+Bengaluru
+Bangalore
+Mumbai
+Navi Mumbai
+Thane
+Pune
+Hyderabad
+Chennai
+Delhi
+New Delhi
+Gurugram
+Gurgaon
+Noida
+Ghaziabad
+Faridabad
+Kolkata
+Ahmedabad
+Gandhinagar
+Jaipur
+Chandigarh
+Mohali
+Kochi
+Thiruvananthapuram
+Trivandrum
+Coimbatore
+Indore
+Bhopal
+Nagpur
+Lucknow
+Vadodara
+Surat
+Visakhapatnam
+Bhubaneswar
+Mysuru
+Mysore
+Mangaluru
+Goa
+Patna
+Ranchi
+Dehradun
+New York
+San Francisco
+Seattle
+Austin
+Boston
+Chicago
+Los Angeles
+San Jose
+Mountain View
+Palo Alto
+Denver
+Atlanta
+Dallas
+Houston
+Miami
+Washington
+Toronto
+Vancouver
+Montreal
+London
+Manchester
+Edinburgh
+Dublin
+Berlin
+Munich
+Hamburg
+Amsterdam
+Paris
+Madrid
+Barcelona
+Lisbon
+Stockholm
+Copenhagen
+Oslo
+Helsinki
+Zurich
+Geneva
+Vienna
+Warsaw
+Prague
+Singapore
+Dubai
+Abu Dhabi
+Riyadh
+Doha
+Tokyo
+Seoul
+Hong Kong
+Shanghai
+Beijing
+Sydney
+Melbourne
+Auckland
+Kuala Lumpur
+Jakarta
+Manila
+Bangkok
+Ho Chi Minh City
+Nairobi
+Lagos
+Cape Town
+Johannesburg
+Cairo
+Tel Aviv
+Sao Paulo
+Mexico City
+Buenos Aires
+India
+United States
+USA
+United Kingdom
+UK
+Canada
+Germany
+Netherlands
+France
+Spain
+Ireland
+Australia
+UAE
+Saudi Arabia
+Japan

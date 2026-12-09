@@ -1,0 +1,204 @@
+# One skill per line: Canonical Name | alias | alias ...
+# Matching is case-insensitive, except for names of 1-3 characters and the words in
+# CASE_SENSITIVE (extract.py), such as "Go", "R" and "C". Add your own skills freely.
+# --- programming languages
+Python | python3
+Java
+JavaScript | JS | Javascript | ECMAScript
+TypeScript | TS
+C++ | cpp
+C# | C sharp | csharp
+C
+Go | Golang
+Rust
+Ruby
+PHP
+Kotlin
+Swift
+Objective-C
+Scala
+R
+MATLAB
+Perl
+Bash | Shell scripting | Shell
+PowerShell
+SQL
+PL/SQL
+T-SQL
+Dart
+Elixir
+Haskell
+Lua
+Julia
+Groovy
+VBA
+COBOL
+Solidity
+# --- web / frontend
+HTML | HTML5
+CSS | CSS3
+Sass | SCSS
+React | React.js | ReactJS
+Next.js | NextJS
+Angular | AngularJS
+Vue.js | Vue | VueJS
+Svelte
+Redux
+jQuery
+Tailwind CSS | Tailwind
+Bootstrap
+Webpack
+GraphQL
+REST APIs | REST | RESTful | REST API | RESTful APIs
+gRPC
+WebSockets
+# --- backend
+Node.js | NodeJS | Node
+Express.js | Express
+Django
+Flask
+FastAPI
+Spring Boot | Spring
+Hibernate
+.NET | dotnet | ASP.NET | .NET Core
+Ruby on Rails | Rails
+Laravel
+Microservices | microservice architecture
+Kafka | Apache Kafka
+RabbitMQ
+Celery
+Redis
+Elasticsearch | Elastic Search
+# --- data / databases
+PostgreSQL | Postgres
+MySQL
+MongoDB | Mongo
+Oracle Database | Oracle DB | Oracle
+SQL Server | MSSQL | Microsoft SQL Server
+SQLite
+Cassandra
+DynamoDB
+Snowflake
+BigQuery
+Redshift
+Databricks
+Apache Spark | Spark | PySpark
+Hadoop
+Hive
+Airflow | Apache Airflow
+dbt
+ETL | ELT
+Data Warehousing | data warehouse
+Data Modeling | data modelling
+Pandas
+NumPy
+Excel | MS Excel | Microsoft Excel
+Power BI | PowerBI
+Tableau
+Looker
+Google Analytics
+# --- ML / AI
+Machine Learning | ML
+Deep Learning
+Artificial Intelligence | AI
+Natural Language Processing | NLP
+Computer Vision
+Large Language Models | LLMs | LLM
+Generative AI | GenAI
+TensorFlow
+PyTorch
+Keras
+scikit-learn | sklearn | scikit learn
+XGBoost
+Hugging Face | HuggingFace | Transformers
+LangChain
+OpenCV
+MLOps
+Statistics | statistical analysis
+Data Analysis | data analytics
+Data Science
+A/B Testing | AB testing
+# --- cloud / devops
+AWS | Amazon Web Services
+Azure | Microsoft Azure
+GCP | Google Cloud | Google Cloud Platform
+Docker
+Kubernetes | K8s
+Terraform
+Ansible
+Jenkins
+GitHub Actions
+GitLab CI | GitLab
+CI/CD | CICD | continuous integration
+Git
+Linux | Unix
+Nginx
+Serverless | AWS Lambda | Lambda
+Prometheus
+Grafana
+Datadog
+Helm
+DevOps
+Site Reliability Engineering | SRE
+# --- mobile
+Android
+iOS
+React Native
+Flutter
+SwiftUI
+# --- testing / quality
+Unit Testing | unit tests
+Selenium
+Cypress
+Jest
+PyTest
+JUnit
+Test Automation | automated testing
+Manual Testing
+# --- security / networking
+Cybersecurity | Information Security
+Penetration Testing
+OAuth | OAuth2
+Networking | TCP/IP
+# --- methods / tools
+Agile
+Scrum
+Kanban
+Jira
+Confluence
+System Design
+Data Structures | Algorithms | DSA
+Object-Oriented Programming | OOP | OOPs
+Design Patterns
+Figma
+Sketch
+Adobe Photoshop | Photoshop
+Adobe Illustrator | Illustrator
+UI/UX | UX Design | UI Design | User Experience
+Salesforce
+SAP
+HubSpot
+SEO
+SEM | Google Ads
+Content Marketing
+Social Media Marketing
+Product Management
+Project Management
+Stakeholder Management
+Business Analysis
+Financial Modeling | Financial Modelling
+Accounting
+Tally
+QuickBooks
+Recruitment | Talent Acquisition
+Customer Service | Customer Support
+Sales
+Negotiation
+# --- soft skills
+Communication | communication skills
+Leadership
+Problem Solving | problem-solving
+Teamwork | team player
+Time Management
+Critical Thinking
+Mentoring | mentorship
