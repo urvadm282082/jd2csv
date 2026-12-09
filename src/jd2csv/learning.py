@@ -63,7 +63,7 @@ class Learner:
         import joblib
 
         self.mem_path.write_text(json.dumps(self.memory, indent=2, ensure_ascii=False), encoding="utf-8")
-        joblib.dump(self.clf, self.clf_path)
+        joblib.dump(self.clf, self.clf_path, compress=3)  # ~0.5 MB instead of ~37 MB
 
     @property
     def vec(self):
