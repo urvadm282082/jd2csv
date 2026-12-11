@@ -22,10 +22,26 @@ from_pypi() {
   return 1
 }
 
+download_wheelhouse() {
+  # gh if present; otherwise the GitHub API with the Codespace's own token ($GITHUB_TOKEN)
+  if command -v gh >/dev/null 2>&1; then
+    gh release download wheelhouse -p wheelhouse.tar.gz -D /tmp/jd2csv-wh --clobber && return 0
+  fi
+  local repo="${GITHUB_REPOSITORY:-$(git remote get-url origin | sed -E 's#\.git$##; s#.*github\.com[:/]##')}"
+  local auth=()
+  [ -n "${GITHUB_TOKEN:-}" ] && auth=(-H "Authorization: Bearer $GITHUB_TOKEN")
+  local url
+  url=$(curl -fsSL "${auth[@]}" "https://api.github.com/repos/$repo/releases/tags/wheelhouse" \
+        | python3 -c "import sys,json; print([a['url'] for a in json.load(sys.stdin)['assets'] if a['name']=='wheelhouse.tar.gz'][0])") \
+    || return 1
+  echo "Downloading $url"
+  curl -fL --retry 3 "${auth[@]}" -H "Accept: application/octet-stream" -o /tmp/jd2csv-wh/wheelhouse.tar.gz "$url"
+}
+
 from_wheelhouse() {
   echo "Installing from the repo's prebuilt wheelhouse (no PyPI needed)..."
   rm -rf /tmp/jd2csv-wh && mkdir -p /tmp/jd2csv-wh
-  gh release download wheelhouse -p wheelhouse.tar.gz -D /tmp/jd2csv-wh --clobber || {
+  download_wheelhouse || {
     echo "ERROR: could not download the wheelhouse. Run the 'Build wheelhouse' workflow in the Actions tab, then re-run:"
     echo "       bash .devcontainer/setup.sh"
     return 1
