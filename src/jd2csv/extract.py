@@ -54,7 +54,8 @@ TITLE_WORDS = (
 )
 CASE_SENSITIVE = {"Go", "R", "C", "Swift", "Rust", "Dart", "Julia", "Ruby", "Sketch", "Spring", "Express",
                   "Node", "Shell", "Lambda", "Oracle", "Spark", "AI", "ML", "TS", "JS", "SAP", "SEO", "SEM",
-                  "Excel", "Lua", "Hive", "Helm", "Git", "Sales", "LLM", "LLMs", "NLP", "OOP", "OOPs", "DSA", "SRE"}
+                  "Excel", "Lua", "Hive", "Helm", "Git", "Sales", "LLM", "LLMs", "NLP", "OOP", "OOPs", "DSA", "SRE",
+                  "Lean", "BPI", "BPM", "RPA"}
 NEEDS_LIST_CONTEXT = {"Go", "R", "C", "Swift", "Rust", "Dart", "Julia", "Ruby", "Sketch", "Spring", "Express",
                       "Node", "Shell", "Lambda", "Oracle", "Spark", "Lua", "Hive", "Helm", "Sales"}
 SKILL_SECTIONS = {"header", "requirements", "responsibilities", "summary", "other", "skills", ""}
@@ -79,7 +80,8 @@ EMP_TYPE_RE = re.compile(
 _FRAG = r"(?:[^.;|\n]|\.(?=\w))"  # allow dots inside abbreviations such as B.Sc
 EDU_LONG_RE = re.compile(
     r"\b(bachelor'?s?|master'?s?|doctorate|ph\.?\s?d\.?|graduate degree|undergraduate degree|diploma|"
-    r"associate'?s? degree|any graduate|post[- ]?graduate|degree)\b" + _FRAG + r"{0,90}", re.I
+    r"associate'?s? degree|any graduate|graduate\s*/\s*post[- ]?graduate(?: degree)?|post[- ]?graduate(?: degree)?|"
+    r"(?:university|college|engineering|computer science) degree|degree (?:in|from))\b" + _FRAG + r"{0,90}", re.I
 )
 EDU_SHORT_RE = re.compile(
     r"\b(B\.\s?Tech|BTech|B\.E\.?|BE|M\.E\.?|M\.\s?Tech|MTech|B\.\s?Sc|BSc|M\.\s?Sc|MSc|BCA|MCA|MBA|PGDM|"
@@ -88,7 +90,7 @@ EDU_SHORT_RE = re.compile(
 CORP_RE = re.compile(r"\b(Inc\.?|Ltd\.?|LLC|LLP|Limited|Corporation|Corp\.?|Technologies|Technology|Labs|"
                      r"Solutions|Pvt\.?|GmbH|Software|Systems|Group|Health|Enterprises|Industries|Bank|"
                      r"Consulting|Services|Studios|AG|SA|PLC|Co\.)(?![\w])")
-CURRENCY_RE = re.compile(r"(₹|rs\.?(?=\s?\d)|inr|\$|usd|us\$|€|eur|£|gbp|aed|sgd|cad|aud|lpa|lakhs?|lacs?|crores?)", re.I)
+CURRENCY_RE = re.compile(r"(₹|\$|€|£|\b(?:rs\.?(?=\s?\d)|inr|usd|us\$|eur|gbp|aed|sgd|cad|aud|lpa|lakhs?|lacs?|crores?)\b)", re.I)
 SALARY_KW_RE = re.compile(r"\b(salary|compensation|ctc|pay|stipend|package|remuneration|lpa|per annum|"
                           r"per hour|/hr|per month|base)\b", re.I)
 
@@ -281,6 +283,8 @@ def parse_salary(text: str) -> dict[str, object] | None:
         period = "hour"
     if lo < 10 and not (ma or mb):
         return None  # a bare small number is not a salary
+    if not currency and not (ma or mb) and not SALARY_KW_RE.search(low):
+        return None
     return {
         "salary_min": int(round(lo)),
         "salary_max": int(round(hi)) if hi else "",
@@ -446,6 +450,17 @@ def extract(doc: Document) -> Extracted:
             title = clean_title(ranked[0].text)
             title_block = ranked[0]
             c = 0.85 if looks_like_title(title) else 0.5
+    m = re.search(r"\b([A-Z][\w&.'-]*(?:[ \t]+[A-Z][\w&.'-]*){0,3})[ \t]+is[ \t]+(?:now[ \t]+)?hiring[ \t]+"
+                  r"(?:an?|for an?|for the|for)?[ \t]*([A-Z][\w/&+.' -]{2,60}?)(?=[ \t]+(?:within|for|in|at|to|with|who|"
+                  r"based|on)\b|[ \t]*[–,.(]|[ \t]*$)", "\n".join(b.text for b in header[:12]), re.M)
+    if m and looks_like_title(m.group(2)) and (not title or c < 0.85 or not looks_like_title(title)):
+        title, c = clean_title(m.group(2)), 0.9
+        title_block = None
+        ex.set("company_name", m.group(1).strip(), 0.85)
+    m = re.search(r"\b(?:within|in|join|joining|part of)[ \t]+(?:the|our)[ \t]+([A-Z][\w&/,' -]{2,60}?)[ \t]+team\b",
+                  "\n".join(b.text for b in header[:12]))
+    if m and "department" not in kv:
+        ex.set("department", m.group(1).strip(), 0.7)
     if title:
         m = re.match(r"^(.*?)\s+(?:at|@)\s+([A-Z][\w&.,' -]{1,50})$", title)
         if m and looks_like_title(m.group(1)):
@@ -499,7 +514,8 @@ def extract(doc: Document) -> Extracted:
     if nlp is not None:
         for sec in ("header", "about_company", "summary"):
             for b in by_sec.get(sec, [])[:40]:
-                ents += [(e.label_, e.text.strip(), sec) for e in nlp(b.text).ents]
+                short = len(b.text.split()) <= 12
+                ents += [(e.label_, e.text.strip(), sec if short else sec + "_long") for e in nlp(b.text).ents]
     else:
         ex.warnings.append("spaCy model not available: NER skipped")
     skill_names = {c.lower() for c, _, _ in all_skill_patterns()}
@@ -520,7 +536,10 @@ def extract(doc: Document) -> Extracted:
             ex.set("work_mode", norm_work_mode(kv["location"]), 0.85)
     if "location" not in ex.values:
         locs = all_locations()
+        cue = re.compile(r"\b(locat|based|office|onsite|on-site|relocat|city|work from)\w*", re.I)
         for b in header + by_sec.get("summary", []) + content:
+            if not cue.search(b.text) and (b.section != "header" or len(b.text.split()) > 12):
+                continue  # a city named in a sentence or a bullet is rarely the job location
             hits = [l for l in locs if re.search(rf"(?<![\w]){re.escape(l)}(?![\w])", b.text)]
             if hits:
                 # keep "City, Country" style text around the hit
@@ -528,7 +547,7 @@ def extract(doc: Document) -> Extracted:
                 ex.set("location", m.group(0).strip() if m else hits[0], 0.7 if b in header else 0.55)
                 break
     if "location" not in ex.values:
-        gpes = [t for l, t, s in ents if l == "GPE"]
+        gpes = [t for l, t, s in ents if l == "GPE" and s == "header" and len(t) > 2 and not t.isupper()]
         if gpes:
             ex.set("location", gpes[0], 0.55)
 
@@ -571,7 +590,8 @@ def extract(doc: Document) -> Extracted:
         [b.text for b in by_sec.get("requirements", []) + by_sec.get("preferred", []) + header]
     for s in edu_src:
         for m in list(EDU_SHORT_RE.finditer(s)) + list(EDU_LONG_RE.finditer(s)):
-            frag = re.split(r"\s+(?:with|and \d|and at least|plus|can apply|is required|required)\b|\s*[()]",
+            frag = re.split(r"\s+(?:with|and \d|and at least|plus|can apply|is required|required|would|should|will|is|are|"
+                            r"preferred|from an?)\b|\s*[()]",
                             m.group(0))[0].strip(" ,-")
             if len(frag) > 3 and not any(fuzz.partial_ratio(frag.lower(), e.lower()) > 85 for e in edu):
                 edu.append(frag)
@@ -607,6 +627,7 @@ def extract(doc: Document) -> Extracted:
             for c in (canon or [s]):
                 if c.lower() not in {r.lower() for r in req}:
                     req.append(c)
+    req = [s for s in req if not any(s != o and re.search(rf"\b{re.escape(s)}\b", o, re.I) for o in req)]
     pref = [s for s in find_skills(preferred_text) if s not in req]
     if "preferred_skills" in kv:
         pref += [s for s in split_list(kv["preferred_skills"]) if s not in pref and s not in req]
@@ -651,9 +672,12 @@ def extract(doc: Document) -> Extracted:
     app_urls = [u for u in URL_RE.findall(" ".join(b.text for b in by_sec.get("application", [])))]
     if app_urls:
         ex.set("apply_url", app_urls[0].rstrip(".,;"), 0.9)
-    jobby = [u for u in urls if re.search(r"career|job|apply|lever|greenhouse|workday|recruit|hiring", u, re.I)]
-    if jobby or urls:
-        ex.set("apply_url", (jobby or urls)[0], 0.7 if jobby else 0.5)
+    near_apply = [u.rstrip(".,;") for b in blocks if re.search(r"\bapply\b", b.text, re.I) for u in URL_RE.findall(b.text)]
+    posting = [u for u in urls if re.search(r"apply|lever\.co|greenhouse\.io|myworkday|/jobs?/[\w-]*\d|/careers?/[\w-]*\d|"
+                                            r"jobid|job_id|requisition", u, re.I)
+               and not re.search(r"youtu|video|life-at|about|dei|blog|linkedin\.com/company", u, re.I)]
+    if near_apply or posting:
+        ex.set("apply_url", (near_apply or posting)[0], 0.8 if near_apply else 0.6)
 
     for f, kw in (("posting_date", r"posted|date posted|published|posting date"),
                   ("deadline", r"apply by|deadline|last date|closing date|apply before|closes on|applications close|"

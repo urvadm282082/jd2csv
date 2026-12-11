@@ -51,6 +51,8 @@ SECTION_SYNONYMS: dict[str, list[str]] = {
         "benefits", "perks", "what we offer", "compensation & benefits", "compensation and benefits",
         "why join us", "why work with us", "perks and benefits", "perks & benefits", "what's in it for you",
         "we offer", "our benefits", "rewards", "why you'll love working here", "compensation", "salary and benefits",
+        "you'll love working here", "you will love working here", "why you'll love", "life at", "why work here",
+        "what you get", "what you'll get", "our culture", "working here",
     ],
     "application": [
         "how to apply", "application process", "to apply", "apply", "next steps", "interview process",
@@ -58,6 +60,7 @@ SECTION_SYNONYMS: dict[str, list[str]] = {
     ],
     "other": [
         "equal opportunity", "equal opportunity employer", "eeo statement", "diversity", "disclaimer",
+        "equal employment opportunity", "ethics", "diversity equity inclusion", "dei", "privacy notice",
         "additional information", "note", "other information",
     ],
 }
@@ -83,7 +86,7 @@ KW = {
                      "understanding of", "years", "strong", "ability to", "must", "required", "expertise",
                      "certification", "excellent communication", "skills", "hands-on", "track record",
                      "background in", "fluency", "fluent"],
-    "application": ["to apply", "send your cv", "send your resume", "apply at", "apply now", "apply via",
+    "application": ["to apply", "apply today", "apply now", "send your cv", "send your resume", "apply at", "apply via",
                     "email your", "apply here", "submit your"],
     "about_company": ["we are a", "we're a", "our company", "founded in", "our mission", "headquartered",
                       "leading provider", "our customers", "is a global", "is a leading"],
@@ -108,8 +111,9 @@ def canonical_section(heading: str) -> str | None:
         learned = learning.ACTIVE.heading_section(heading)
         if learned:
             return learned
-    if h.startswith("about ") and not any(h == syn for syn, _ in CANONICAL):
-        return "about_company"  # "About Acme Technologies"
+    if re.match(r"^(?:a little |a bit |more |learn more |all )?about (?!the role|the job|the position|you\b|this role)", h) \
+            and len(h.split()) <= 8 and not any(h == syn for syn, _ in CANONICAL):
+        return "about_company"  # "About Acme Technologies", "A little about ADP"
     best: tuple[int, str] | None = None
     for syn, sec in CANONICAL:
         if h == syn:
@@ -192,7 +196,8 @@ def _model_pass(doc: Document) -> None:
 
     if learning.ACTIVE is None:
         return
-    todo = [b for b in doc.all_blocks() if b.section == "other" and b.block_type != "heading" and b.heading]
+    todo = [b for b in doc.all_blocks() if b.section == "other" and b.block_type != "heading" and b.heading
+            and canonical_section(b.heading) != "other"]
     for b, (sec, p) in zip(todo, learning.ACTIVE.predict([b.text for b in todo])):
         if sec != "other" and p >= 0.7:
             b.section, b.assigned_by = sec, "model"
@@ -218,8 +223,11 @@ def assign_sections(doc: Document) -> Document:
             b.section, b.heading = "header", ""
             continue
         # inline heading: "Responsibilities: build APIs ..." (but not metadata like "Experience: 4 to 7 years")
-        m = re.match(r"^([A-Z][A-Za-z '&/]{2,40}?)\s*[:–-]\s+(.{3,})$", b.text)
+        m = re.match(r"^([A-Z][A-Za-z ,'&/®]{2,80}?)\s*(:|\s[–-])\s+(.{3,})$", b.text)
+        if m and (m.group(2).strip() in ("–", "-") and (len(m.group(1).split()) > 4 or b.block_type == "list_item")):
+            m = None
         if m and b.block_type != "table_row":
+            m = re.match(r"^(.*?)\s*(?::|\s[–-])\s+(.{3,})$", b.text)
             sec = canonical_section(m.group(1))
             words = len(m.group(2).split())
             if sec and words > 3 and (match_label(m.group(1)) is None or words > 8 or sec == "skills"):

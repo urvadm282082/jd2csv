@@ -74,3 +74,44 @@ def test_flat_output():
     assert row["required_skills"] == "x | y / z"
     assert row["summary"] == ""
     assert normalize_text("ﬁnance  team’s") == "finance team's"
+
+
+def test_regressions_from_real_jd():
+    """Patterns seen in a real corporate JD (ADP Business Analyst)."""
+    from jd2csv.extract import CURRENCY_RE
+    from jd2csv.pipeline import convert_text
+
+    assert CURRENCY_RE.search("an inclusive workplace") is None  # 'lac' inside 'place'
+    assert parse_salary("DiversityInc Top 50 Company") is None
+    text = """Let's build what's next.
+Globex is hiring a Business Analyst within the Process Excellence team (PEX)
+In this role, you would own process improvement projects for the Majors US & Canada business unit and work
+with partners across regions to deliver them on time with a strong focus on quality.
+Graduate/ Post Graduate degree would certainly be the best fit.
+
+WHAT YOU'LL DO:
+- Map processes and apply Lean Six Sigma and Kaizen techniques
+- Ensure activities align with US/Canada & India
+
+Key Skill Sets/Experience:
+- Minimum 2-3 years of experience in process improvement
+- Must have good communication skills – both written and verbal.
+
+YOU'LL LOVE WORKING HERE BECAUSE YOU CAN:
+- Team collaboration. We respect each other.
+
+Equal Employment Opportunity at Globex: Globex is committed to equal employment opportunities for everyone.
+"""
+    row, _ = convert_text(text, "regression.txt", learn=False)
+    assert row["job_title"] == "Business Analyst"
+    assert row["company_name"] == "Globex"
+    assert row["department"] == "Process Excellence"
+    assert row["location"] == ""  # 'US & Canada business unit' is not the job location
+    assert row["education"] == "Graduate/ Post Graduate degree"
+    assert (row["exp_min_years"], row["exp_max_years"]) == ("2", "3")
+    assert "Lean Six Sigma" in row["required_skills"] and "Kaizen" in row["required_skills"]
+    assert "| Lean |" not in f"| {row['required_skills']} |"
+    assert "Must have good communication skills – both written and verbal." in row["requirements"]
+    assert "Team collaboration" in row["benefits"]
+    assert "equal employment" in row["other_text"]
+    assert row["salary_min"] == ""

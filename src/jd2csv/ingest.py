@@ -83,7 +83,7 @@ def _native_lines(page, pno: int) -> list[Block]:
                     page=pno,
                     bbox=tuple(line["bbox"]),
                     font_size=round(max(s["size"] for s in spans), 1),
-                    is_bold=bold_chars >= 0.6 * nchars,
+                    is_bold=bold_chars >= 0.85 * nchars,
                     alpha=max(int(s.get("alpha", 255)) for s in spans),
                     color=int(main.get("color", 0)),
                     source="native",
@@ -119,6 +119,8 @@ def _table_blocks(plumber_page, pno: int) -> list[Block]:
         if not rows:
             continue
         ncols = max(len(r) for r in rows)
+        if ncols < 2:
+            continue  # a bordered text box, not a table: keep its normal lines
         row_boxes = [r.bbox for r in t.rows]
         header = rows[0]
         header_like = ncols > 2 and all(h and len(h) < 40 for h in header)

@@ -202,3 +202,15 @@ Teamwork | team player
 Time Management
 Critical Thinking
 Mentoring | mentorship
+# --- process improvement / business analysis
+Lean Six Sigma | Six Sigma
+Kaizen
+Lean
+Process Mapping
+Process Improvement | Business Process Improvement | BPI | Continuous Improvement
+Business Process Management | BPM | Business Process Management Systems
+Robotic Process Automation | RPA
+Digital Transformation
+Requirements Gathering
+Interpersonal Skills | interpersonal
+Change Management

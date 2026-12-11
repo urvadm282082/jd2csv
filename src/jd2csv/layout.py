@@ -194,12 +194,21 @@ def reading_order(page: Page) -> list[Block]:
 
 
 # --------------------------------------------------------------------------- 5. merge lines
+def _is_kv(text: str) -> bool:
+    """'Location: Pune' is metadata; 'Ethics at ADP: ADP has a long ... history' is just prose."""
+    if not KV_RE.match(text):
+        return False
+    from .extract import match_label
+
+    label = text.split(":", 1)[0]
+    return len(text) <= 60 or match_label(label) is not None
+
 def _starts_new(prev: Block, cur: Block, page_w: float, has_layout: bool) -> bool:
     if BULLET_RE.match(cur.text) or cur.block_type in ("table_row", "list_item") or prev.block_type == "table_row":
         return True
     if cur.style or prev.style:
         return True
-    if KV_RE.match(cur.text) or KV_RE.match(prev.text) or prev.text.endswith(":"):
+    if _is_kv(cur.text) or _is_kv(prev.text) or prev.text.endswith(":"):
         return True
     if cur.source != prev.source or cur.column != prev.column:
         return True
@@ -231,7 +240,11 @@ def merge_lines(ordered: list[Block], page_w: float, has_layout: bool) -> list[B
         if merged and not _starts_new(merged[-1], b, page_w, has_layout):
             m = merged[-1]
             if m.text.endswith("-") and b.text[:1].islower():
-                m.text = m.text[:-1] + b.text
+                nxt = re.match(r"[a-z]+", b.text)
+                suffix = nxt and re.fullmatch(r"(?:ment|ments|tion|tions|sion|ing|ings|ity|ness|ance|ence|ible|able|ly|"
+                                              r"ed|er|ers|al|ive|ous|ure|age|ize|ise|ist|ism|ent|ant|ic|ure|y|s)",
+                                              nxt.group(0))
+                m.text = (m.text[:-1] if suffix else m.text) + b.text
             else:
                 m.text = m.text + " " + b.text
             m.bbox = (min(m.x0, b.x0), m.y0, max(m.x1, b.x1), b.y1)
