@@ -40,7 +40,13 @@ Click **Code → Codespaces → Create codespace on main**, or use the badge abo
 * see what the model has learned (sidebar);
 * upload corrected CSVs or teach single facts in **Correct & teach**.
 
-If the preview tab doesn't open, run `streamlit run app/streamlit_app.py` and open port 8501.
+If the preview doesn't open, open the **Ports** tab and click the globe icon next to port 8501. If the app isn't
+running (for example because setup hit a network timeout), run this in the Codespace terminal. It installs
+anything missing, then starts the app:
+
+```bash
+bash .devcontainer/start.sh
+```
 
 ### 3. On your own computer
 ```bash

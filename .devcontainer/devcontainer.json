@@ -1,9 +1,8 @@
 {
   "name": "jd2csv",
   "image": "mcr.microsoft.com/devcontainers/python:3.12",
-  "features": {},
-  "postCreateCommand": "sudo apt-get update && sudo apt-get install -y tesseract-ocr && pip install -e '.[dev,app]' && python -m spacy download en_core_web_sm",
-  "postAttachCommand": "streamlit run app/streamlit_app.py --server.headless true --server.enableCORS false --server.enableXsrfProtection false",
+  "postCreateCommand": "bash .devcontainer/setup.sh",
+  "postAttachCommand": "bash .devcontainer/start.sh",
   "forwardPorts": [8501],
   "portsAttributes": {
     "8501": { "label": "jd2csv app", "onAutoForward": "openPreview" }
