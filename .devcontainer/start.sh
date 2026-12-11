@@ -7,5 +7,5 @@ if ! python -c "import jd2csv, streamlit" 2>/dev/null; then
 fi
 pkill -f "streamlit run app/streamlit_app.py" 2>/dev/null
 echo "Starting the jd2csv app: open the 'Ports' tab -> port 8501 (globe icon) if no preview opens."
-exec streamlit run app/streamlit_app.py --server.headless true --server.address 0.0.0.0 --server.port 8501 \
+exec python -m streamlit run app/streamlit_app.py --server.headless true --server.address 0.0.0.0 --server.port 8501 \
   --server.enableCORS false --server.enableXsrfProtection false

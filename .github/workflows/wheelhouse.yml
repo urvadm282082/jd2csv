@@ -1,0 +1,38 @@
+name: Build wheelhouse
+
+# Pre-downloads every Python package jd2csv needs into one archive and publishes it as the
+# "wheelhouse" release. Codespaces that cannot reach PyPI install from it (see .devcontainer/setup.sh).
+on:
+  push:
+    branches: [main]
+    paths: ["pyproject.toml", ".github/workflows/wheelhouse.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"   # must match the Codespace image (devcontainers/python:3.12)
+      - name: Build wheels
+        run: |
+          pip wheel -w wheelhouse ".[dev,app]" \
+            "en_core_web_sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl" \
+            "setuptools>=68" wheel pip
+          rm -f wheelhouse/jd2csv-*.whl        # the Codespace installs jd2csv itself from the repo
+          tar czf wheelhouse.tar.gz wheelhouse
+          ls -lh wheelhouse.tar.gz
+      - name: Publish as the "wheelhouse" release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view wheelhouse >/dev/null 2>&1 || \
+            gh release create wheelhouse --title "Wheelhouse (offline Python packages)" \
+              --notes "All Python packages jd2csv needs, for Codespaces that cannot reach PyPI. Rebuilt automatically." \
+              --latest=false
+          gh release upload wheelhouse wheelhouse.tar.gz --clobber
